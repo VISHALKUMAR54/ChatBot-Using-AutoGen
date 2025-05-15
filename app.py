@@ -187,11 +187,36 @@ def filter_response(response):
     if not response:
         return "I apologize, but I couldn't generate a proper response. Please try again."
     
-    # You can add more sophisticated filtering here
-    # For example:
-    # - Check for inappropriate content
-    # - Format code blocks properly
-    # - Handle markdown formatting
+    # Remove any "Agent (to User):" prefixes that might be in the response
+    if response.startswith("Agent (to User):"):
+        response = response[len("Agent (to User):"):].strip()
+    
+    # Remove any divider lines (lines with only dashes)
+    lines = response.split("\n")
+    filtered_lines = []
+    for line in lines:
+        if not line.strip() or not all(c == '-' for c in line.strip()):
+            filtered_lines.append(line)
+    
+    response = "\n".join(filtered_lines).strip()
+    
+    # Format code blocks properly
+    # If there's a code block without the proper markdown, wrap it
+    if "```" not in response and ("import " in response or "def " in response or "class " in response):
+        # Simple heuristic - if there's indented code that looks like Python
+        lines = response.split("\n")
+        in_code_block = False
+        for i, line in enumerate(lines):
+            if line.startswith("    ") and any(kw in line for kw in ["def ", "class ", "import ", "return ", "if ", "for "]):
+                in_code_block = True
+                if i > 0 and not lines[i-1].startswith("```"):
+                    lines.insert(i, "```python")
+            elif in_code_block and not line.startswith("    ") and line.strip():
+                in_code_block = False
+                lines.insert(i, "```")
+        if in_code_block:
+            lines.append("```")
+        response = "\n".join(lines)
     
     return response
 

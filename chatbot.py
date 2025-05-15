@@ -76,32 +76,32 @@ def get_chatbot_response(user_message, assistant, user_proxy):
                 # Return a random response from our sample list
                 return random.choice(DEMO_RESPONSES)
         
-        # If not in demo mode, use AutoGen to get a response
+        # If not in demo mode, use direct OpenAI API call instead of AutoGen
         try:
-            # Set up a custom response handler to capture the assistant's response
-            response_content = []
+            import openai
             
-            def custom_response_handler(message):
-                response_content.append(message.get("content", ""))
-                return False  # Don't let default response handler execute
-                
-            # Register the custom handler
-            user_proxy.register_reply(
-                [assistant],
-                custom_response_handler,
-                position=0,  # Add to beginning of reply methods list
+            # Configure OpenAI client to use LM Studio
+            client = openai.OpenAI(
+                api_key=API_KEY,
+                base_url=LOCAL_API_BASE
             )
             
-            # Initiate chat with the user message
-            user_proxy.initiate_chat(
-                assistant,
-                message=user_message,
-                clear_history=False  # Don't clear history
+            # Make a direct API call
+            response = client.chat.completions.create(
+                model="deepseek-r1-distill-qwen-7b",  # This is just a placeholder name
+                messages=[
+                    {"role": "system", "content": "You are a helpful assistant. Answer the user's questions clearly and concisely."},
+                    {"role": "user", "content": user_message}
+                ],
+                temperature=0.7,
             )
             
-            # Get the response
-            if response_content:
-                return response_content[0]
+            # Extract and clean the response content
+            if response and response.choices and len(response.choices) > 0:
+                content = response.choices[0].message.content
+                # Clean up the response by removing the thinking section if present
+                clean_content = clean_response(content)
+                return clean_content
             else:
                 return "I couldn't generate a response at this time. Please try again."
                 
@@ -112,3 +112,35 @@ def get_chatbot_response(user_message, assistant, user_proxy):
     except Exception as e:
         logging.error(f"Error getting chatbot response: {e}")
         return f"Sorry, there was an error processing your request: {str(e)}"
+
+def clean_response(response):
+    """Clean up the response to remove any thinking section or other artifacts."""
+    # Check if the response contains the thinking section marker
+    if "<think>" in response and "</think>" in response:
+        # Extract everything between the closing </think> tag and the end of the text
+        try:
+            think_end = response.find("</think>") + len("</think>")
+            cleaned = response[think_end:].strip()
+            return cleaned
+        except:
+            pass
+    
+    # Remove any lines that start with "Agent (to User):" or similar patterns
+    lines = response.split("\n")
+    cleaned_lines = []
+    skip_next = False
+    
+    for line in lines:
+        # Skip lines that look like message headers
+        if "Agent (to User):" in line or "User (to Agent):" in line:
+            continue
+        # Skip divider lines with multiple dashes
+        if line.strip() and all(c == '-' for c in line.strip()):
+            continue
+        # Add the line to our cleaned response
+        cleaned_lines.append(line)
+    
+    # Join the remaining lines
+    cleaned = "\n".join(cleaned_lines).strip()
+    
+    return cleaned
