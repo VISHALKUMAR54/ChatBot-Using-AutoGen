@@ -126,13 +126,97 @@ document.addEventListener('DOMContentLoaded', function() {
         const timestamp = new Date(message.timestamp);
         const formattedTime = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         
-        messageDiv.innerHTML = `
-            <div class="message-content">${formatMessageContent(message.content)}</div>
-            <div class="message-time small text-muted align-self-end mt-1">${formattedTime}</div>
-        `;
+        // Add typing animation for bot messages that are new
+        const isNewBotMessage = message.sender === 'bot' && !document.contains(messageDiv);
         
-        chatContainer.appendChild(messageDiv);
-        scrollToBottom();
+        if (isNewBotMessage) {
+            // Create a typing indicator first
+            const typingIndicator = document.createElement('div');
+            typingIndicator.classList.add('typing-indicator', 'message', 'bot');
+            typingIndicator.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            chatContainer.appendChild(typingIndicator);
+            scrollToBottom();
+            
+            // After a short delay, replace with the actual message
+            setTimeout(() => {
+                typingIndicator.remove();
+                
+                // Add sender name for better clarity
+                const senderName = message.sender === 'bot' ? 'AutoGen Assistant' : 'You';
+                
+                messageDiv.innerHTML = `
+                    <div class="message-header d-flex justify-content-between align-items-center mb-2">
+                        <span class="message-sender small fw-bold">${senderName}</span>
+                        <span class="message-time small text-muted">${formattedTime}</span>
+                    </div>
+                    <div class="message-content">${formatMessageContent(message.content)}</div>
+                `;
+                
+                // Add animation class
+                messageDiv.classList.add('message-animate');
+                
+                chatContainer.appendChild(messageDiv);
+                scrollToBottom();
+                
+                // Add copy button for bot messages
+                if (message.sender === 'bot') {
+                    const copyBtn = document.createElement('button');
+                    copyBtn.classList.add('copy-btn', 'btn', 'btn-sm', 'btn-outline-light', 'position-absolute');
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                    copyBtn.title = 'Copy to clipboard';
+                    messageDiv.appendChild(copyBtn);
+                    
+                    copyBtn.addEventListener('click', function() {
+                        const content = message.content;
+                        navigator.clipboard.writeText(content).then(() => {
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            setTimeout(() => {
+                                copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                            }, 2000);
+                        });
+                    });
+                }
+            }, 1000);
+        } else {
+            // Add sender name for better clarity
+            const senderName = message.sender === 'bot' ? 'AutoGen Assistant' : 'You';
+            
+            messageDiv.innerHTML = `
+                <div class="message-header d-flex justify-content-between align-items-center mb-2">
+                    <span class="message-sender small fw-bold">${senderName}</span>
+                    <span class="message-time small text-muted">${formattedTime}</span>
+                </div>
+                <div class="message-content">${formatMessageContent(message.content)}</div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            scrollToBottom();
+            
+            // Add copy button for bot messages
+            if (message.sender === 'bot') {
+                const copyBtn = document.createElement('button');
+                copyBtn.classList.add('copy-btn', 'btn', 'btn-sm', 'btn-outline-light', 'position-absolute');
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                copyBtn.title = 'Copy to clipboard';
+                messageDiv.appendChild(copyBtn);
+                
+                copyBtn.addEventListener('click', function() {
+                    const content = message.content;
+                    navigator.clipboard.writeText(content).then(() => {
+                        copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                        setTimeout(() => {
+                            copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                        }, 2000);
+                    });
+                });
+            }
+        }
     }
     
     // Function to format message content with Markdown-like syntax
