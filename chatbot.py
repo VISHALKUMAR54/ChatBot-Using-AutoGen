@@ -31,14 +31,14 @@ def setup_agents():
             "model": "deepseek-r1-distill-qwen-7b",  # Replace with your model name (or anything if not strict)
             "api_key": API_KEY,
             "base_url": LOCAL_API_BASE,
-            "temperature": 0.7,
+            "temperature": 0.6,  # Lower temperature for more focused responses
         }
 
         # Define the assistant agent (e.g., helpful AI)
         assistant = autogen.AssistantAgent(
             name="Agent",
             llm_config=llm_config if not DEMO_MODE else None,  # Use None in demo mode
-            system_message="You are a helpful assistant. Answer the user's questions clearly and concisely.",
+            system_message="You are a helpful assistant with expertise in AutoGen, programming, and general knowledge. Answer questions clearly and concisely, keeping your responses focused on the user's query. Avoid adding unrelated information. For simple greetings, just say hello and ask how you can help.",
         )
 
         # Define the human user proxy (takes manual input)
@@ -86,14 +86,41 @@ def get_chatbot_response(user_message, assistant, user_proxy):
                 base_url=LOCAL_API_BASE
             )
             
-            # Make a direct API call
+            # For greetings and simple messages, use predefined responses
+            user_message_lower = user_message.lower().strip()
+            
+            # Common greetings
+            greetings = ["hi", "hello", "hey", "greetings", "hola", "hi there", "hello there", "yo", 
+                         "howdy", "good morning", "good afternoon", "good evening", "morning", "afternoon", 
+                         "evening", "sup", "what's up", "heya"]
+            
+            # Check for exact matches or if message starts with a greeting
+            if user_message_lower in greetings or any(user_message_lower.startswith(g) for g in greetings):
+                return "Hello! I'm your AutoGen-powered assistant. How can I help you today?"
+            
+            # How are you variations
+            how_are_you = ["how are you", "how are you doing", "how are you today", "how do you do", 
+                          "how's it going", "how are things", "how have you been", "how's your day",
+                          "are you well", "doing well", "how's everything"]
+            
+            if user_message_lower in how_are_you or any(user_message_lower.startswith(g) for g in how_are_you):
+                return "I'm doing well, thank you for asking! I'm ready to assist you. What can I help you with today?"
+                
+            # Thank you variations
+            thanks = ["thanks", "thank you", "thx", "ty", "appreciate it", "thanks a lot", "thank you very much",
+                     "thank you so much", "thanks for your help", "thank you for your assistance"]
+            
+            if user_message_lower in thanks or any(user_message_lower.startswith(g) for g in thanks):
+                return "You're welcome! If you have any more questions, feel free to ask."
+                
+            # For other messages, make a direct API call
             response = client.chat.completions.create(
                 model="deepseek-r1-distill-qwen-7b",  # This is just a placeholder name
                 messages=[
-                    {"role": "system", "content": "You are a helpful assistant. Answer the user's questions clearly and concisely."},
+                    {"role": "system", "content": "You are a helpful assistant with expertise in AutoGen, programming, and general knowledge. Answer questions clearly and concisely, keeping your responses focused on the user's query. Avoid adding unrelated information. For simple greetings, just say hello and ask how you can help."},
                     {"role": "user", "content": user_message}
                 ],
-                temperature=0.7,
+                temperature=0.6,  # Lower temperature for more focused responses
             )
             
             # Extract and clean the response content
