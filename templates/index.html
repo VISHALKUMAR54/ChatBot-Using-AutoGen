@@ -8,17 +8,38 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
-                <h1 class="display-4 fw-bold mb-4">Experience the Power of AutoGen AI</h1>
-                <p class="lead mb-4">Engage with our intelligent chatbot powered by Microsoft's AutoGen, capable of understanding complex questions and providing insightful answers.</p>
-                <a href="/chat" class="btn btn-primary btn-lg px-4 me-2">
-                    <i class="fas fa-comments me-2"></i>Start Chatting
-                </a>
-                <a href="https://microsoft.github.io/autogen/" target="_blank" class="btn btn-outline-light btn-lg px-4">
-                    <i class="fas fa-info-circle me-2"></i>Learn More
-                </a>
+                <span class="badge bg-primary mb-2 px-3 py-2">Powered by AutoGen & LM Studio</span>
+                <h1 class="display-4 fw-bold mb-4">Experience Next-Generation AI Conversations</h1>
+                <p class="lead mb-4">Engage with our intelligent chatbot powered by Microsoft's AutoGen framework and LM Studio, capable of understanding complex questions and providing insightful answers through multi-agent collaboration.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/chat" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-comments me-2"></i>Start Chatting
+                    </a>
+                    <a href="https://microsoft.github.io/autogen/" target="_blank" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fas fa-info-circle me-2"></i>Learn More
+                    </a>
+                </div>
+                <div class="mt-4 d-flex align-items-center">
+                    <div class="d-flex me-4">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Open-source technology</span>
+                    </div>
+                    <div class="d-flex">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Local AI processing</span>
+                    </div>
+                </div>
             </div>
             <div class="col-lg-6 mt-5 mt-lg-0">
-                <img src="https://pixabay.com/get/g0862473f5c891786fddc0bd91c9727a9cde5595c593cbf8c1e47d2299444e2a150e80827411da2aec978d98cf1e8bcf41dba176203b5bcba62c658ad345452d4_1280.jpg" alt="AI Chatbot Interface" class="img-fluid rounded shadow">
+                <div class="position-relative">
+                    <img src="https://pixabay.com/get/g0862473f5c891786fddc0bd91c9727a9cde5595c593cbf8c1e47d2299444e2a150e80827411da2aec978d98cf1e8bcf41dba176203b5bcba62c658ad345452d4_1280.jpg" alt="AI Chatbot Interface" class="img-fluid rounded-lg shadow-lg">
+                    <div class="position-absolute top-0 end-0 p-3 bg-primary text-white rounded-circle shadow-lg m-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <div class="text-center">
+                            <div class="fw-bold">NEW</div>
+                            <small>v1.0</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -27,41 +48,55 @@
 <!-- About AutoGen Section -->
 <section class="py-5">
     <div class="container">
-        <div class="row justify-content-center">
+        <div class="row justify-content-center mb-5">
             <div class="col-lg-8 text-center">
-                <h2 class="mb-4">What is AutoGen?</h2>
-                <p class="lead mb-5">AutoGen is a framework that enables the development of LLM applications using multiple agents that can converse with each other to solve tasks. It simplifies the orchestration, automation, and optimization of complex LLM workflows.</p>
+                <span class="badge bg-primary px-3 py-2 mb-3">About AutoGen</span>
+                <h2 class="display-5 mb-4 fw-bold">What is AutoGen?</h2>
+                <p class="lead mb-4">AutoGen is a framework developed by Microsoft Research that enables the development of LLM applications using multiple agents that can converse with each other to solve tasks.</p>
+                <p class="mb-0">It simplifies the orchestration, automation, and optimization of complex LLM workflows, providing a powerful platform for building advanced AI applications.</p>
             </div>
         </div>
         
-        <div class="row g-4">
+        <div class="row g-4 mb-5">
             <div class="col-md-4">
-                <div class="card h-100 feature-box">
-                    <div class="card-body text-center">
-                        <i class="fas fa-brain fa-3x mb-3 text-primary"></i>
-                        <h4 class="card-title">Intelligent Conversation</h4>
-                        <p class="card-text">Ask complex questions and receive thoughtful, detailed responses from our AutoGen-powered chatbot.</p>
+                <div class="card h-100 feature-box border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex p-3 mb-4">
+                            <i class="fas fa-brain fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="card-title">Multi-Agent Intelligence</h4>
+                        <p class="card-text">Experience conversations with AI that leverage multiple specialized agents working together to solve complex problems and answer your questions.</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100 feature-box">
-                    <div class="card-body text-center">
-                        <i class="fas fa-history fa-3x mb-3 text-primary"></i>
+                <div class="card h-100 feature-box border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex p-3 mb-4">
+                            <i class="fas fa-history fa-2x text-primary"></i>
+                        </div>
                         <h4 class="card-title">Conversation History</h4>
-                        <p class="card-text">All your conversations are saved, allowing you to refer back to previous discussions at any time.</p>
+                        <p class="card-text">All your conversations are saved and organized, making it easy to refer back to previous discussions and continue conversations where you left off.</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card h-100 feature-box">
-                    <div class="card-body text-center">
-                        <i class="fas fa-code fa-3x mb-3 text-primary"></i>
+                <div class="card h-100 feature-box border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex p-3 mb-4">
+                            <i class="fas fa-code fa-2x text-primary"></i>
+                        </div>
                         <h4 class="card-title">Technical Assistance</h4>
-                        <p class="card-text">Get help with coding, technical concepts, and problem-solving from our knowledgeable AI assistant.</p>
+                        <p class="card-text">Get help with coding, algorithm design, and technical problem-solving with detailed explanations and code examples from our knowledgeable AI assistant.</p>
                     </div>
                 </div>
             </div>
+        </div>
+        
+        <div class="text-center">
+            <a href="https://github.com/microsoft/autogen" target="_blank" class="btn btn-outline-primary">
+                <i class="fab fa-github me-2"></i> View AutoGen on GitHub
+            </a>
         </div>
     </div>
 </section>
@@ -69,48 +104,212 @@
 <!-- How It Works Section -->
 <section class="py-5 bg-light">
     <div class="container">
-        <h2 class="text-center mb-5">How AutoGen Works</h2>
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 mb-3">Technical Overview</span>
+            <h2 class="display-5 fw-bold mb-3">How AutoGen Works</h2>
+            <p class="lead mx-auto" style="max-width: 700px;">AutoGen provides a flexible framework for building conversational AI systems with multiple collaborating agents.</p>
+        </div>
         
-        <div class="row align-items-center mb-5">
-            <div class="col-md-6">
-                <h3>Multi-Agent Conversations</h3>
-                <p>AutoGen enables multiple agents to collaborate in conversation. This allows for more sophisticated problem-solving than single-agent systems.</p>
-                <ul class="list-group list-group-flush mb-3">
-                    <li class="list-group-item bg-transparent">Assistant agents with specialized knowledge</li>
-                    <li class="list-group-item bg-transparent">User proxy agents that simulate human input</li>
-                    <li class="list-group-item bg-transparent">Dynamic conversation flows between agents</li>
-                </ul>
+        <div class="row align-items-center mb-5 g-5">
+            <div class="col-lg-6">
+                <div class="card border-0 bg-white shadow-sm p-4">
+                    <h3 class="mb-4 border-bottom pb-3">Multi-Agent Conversations</h3>
+                    <p>AutoGen enables multiple agents to collaborate in conversation. This allows for more sophisticated problem-solving than single-agent systems.</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            Assistant agents with specialized knowledge
+                        </li>
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            User proxy agents that simulate human input
+                        </li>
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            Dynamic conversation flows between agents
+                        </li>
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            Customizable agent behaviors and capabilities
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <div class="col-md-6">
-                <img src="https://pixabay.com/get/gbb7fe6d80cf0dfb2a4de8dc85e7c04192b6585acdce42572b04e1189e296b43d7d67010bb40fb0aafce155aac72bc5ce1112312fd6809c418ce8fdb34b22f4cb_1280.jpg" alt="AI Conversation" class="img-fluid rounded shadow">
+            <div class="col-lg-6">
+                <img src="https://pixabay.com/get/gbb7fe6d80cf0dfb2a4de8dc85e7c04192b6585acdce42572b04e1189e296b43d7d67010bb40fb0aafce155aac72bc5ce1112312fd6809c418ce8fdb34b22f4cb_1280.jpg" alt="AI Conversation" class="img-fluid rounded-lg shadow-lg">
             </div>
         </div>
         
-        <div class="row align-items-center">
-            <div class="col-md-6 order-md-2">
-                <h3>Local LLM Integration</h3>
-                <p>Our implementation uses LM Studio to run powerful language models locally, ensuring better performance and privacy for your conversations.</p>
-                <ul class="list-group list-group-flush mb-3">
-                    <li class="list-group-item bg-transparent">Local execution of large language models</li>
-                    <li class="list-group-item bg-transparent">Integration with open-source models</li>
-                    <li class="list-group-item bg-transparent">Privacy-focused approach to AI</li>
-                </ul>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 order-lg-2">
+                <div class="card border-0 bg-white shadow-sm p-4">
+                    <h3 class="mb-4 border-bottom pb-3">Local LLM Integration</h3>
+                    <p>Our implementation uses LM Studio to run powerful language models locally, ensuring better performance and privacy for your conversations.</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            Local execution of large language models
+                        </li>
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            Integration with open-source models
+                        </li>
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            Privacy-focused approach to AI
+                        </li>
+                        <li class="list-group-item bg-transparent d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3"></i>
+                            Customizable model parameters
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <div class="col-md-6 order-md-1">
-                <img src="https://pixabay.com/get/g2ff9886ebd8e51be65210cf653559746a7ab82d437d1c20b3fc19c8baece9423da7ac725d8e2bb9f09677e3f9b9ae76c71f3cf754cfbfeab9600c3c8f3851a16_1280.jpg" alt="Technology Integration" class="img-fluid rounded shadow">
+            <div class="col-lg-6 order-lg-1">
+                <img src="https://pixabay.com/get/g2ff9886ebd8e51be65210cf653559746a7ab82d437d1c20b3fc19c8baece9423da7ac725d8e2bb9f09677e3f9b9ae76c71f3cf754cfbfeab9600c3c8f3851a16_1280.jpg" alt="Technology Integration" class="img-fluid rounded-lg shadow-lg">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Use Cases Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 mb-3">Applications</span>
+            <h2 class="display-5 fw-bold mb-3">What Can You Do With AutoGen?</h2>
+            <p class="lead mx-auto" style="max-width: 700px;">AutoGen can be used for a wide range of applications, from simple question answering to complex problem-solving tasks.</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="rounded-circle bg-info bg-opacity-10 d-inline-flex p-3 mb-3">
+                            <i class="fas fa-question-circle fa-2x text-info"></i>
+                        </div>
+                        <h5 class="card-title">Knowledge Q&A</h5>
+                        <p class="card-text small">Get answers to factual questions and explanations on complex topics with detailed, accurate information.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="rounded-circle bg-success bg-opacity-10 d-inline-flex p-3 mb-3">
+                            <i class="fas fa-laptop-code fa-2x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Code Generation</h5>
+                        <p class="card-text small">Generate code snippets, debug existing code, and get programming assistance across multiple languages.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="rounded-circle bg-warning bg-opacity-10 d-inline-flex p-3 mb-3">
+                            <i class="fas fa-lightbulb fa-2x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Creative Writing</h5>
+                        <p class="card-text small">Get help with creative writing, content generation, and brainstorming ideas for various projects.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="rounded-circle bg-danger bg-opacity-10 d-inline-flex p-3 mb-3">
+                            <i class="fas fa-project-diagram fa-2x text-danger"></i>
+                        </div>
+                        <h5 class="card-title">Problem Solving</h5>
+                        <p class="card-text small">Tackle complex problems with a step-by-step approach, breaking down issues into manageable components.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- CTA Section -->
-<section class="py-5 bg-primary text-white text-center">
+<section class="py-5 bg-primary text-white">
     <div class="container">
-        <h2 class="mb-4">Ready to start a conversation?</h2>
-        <p class="lead mb-4">Experience the power of AutoGen by trying our chatbot right now.</p>
-        <a href="/chat" class="btn btn-light btn-lg px-5">
-            <i class="fas fa-comments me-2"></i>Start Chatting
-        </a>
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-center text-lg-start">
+                <h2 class="display-6 fw-bold mb-3">Ready to experience AutoGen?</h2>
+                <p class="lead mb-lg-0">Try our chatbot now and see the power of multi-agent AI conversations in action.</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end mt-4 mt-lg-0">
+                <a href="/chat" class="btn btn-light btn-lg px-5 shadow-lg">
+                    <i class="fas fa-comments me-2"></i>Start Chatting
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary px-3 py-2 mb-3">FAQ</span>
+            <h2 class="display-5 fw-bold mb-3">Frequently Asked Questions</h2>
+            <p class="lead mx-auto" style="max-width: 700px;">Learn more about AutoGen and our chatbot implementation</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                What is AutoGen and how is it different from other AI frameworks?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                AutoGen is a framework developed by Microsoft Research that enables building multi-agent conversational systems. Unlike other AI frameworks that focus on single-agent responses, AutoGen allows multiple specialized agents to collaborate, debate, and solve complex problems together, leading to more sophisticated and comprehensive solutions.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                How does the integration with LM Studio work?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                LM Studio is a desktop application that allows you to run large language models locally on your computer. Our chatbot uses the LM Studio API to communicate with these local models, sending user queries and receiving AI-generated responses. This approach provides better privacy since your data doesn't leave your computer, and it allows for customization of the models and parameters used.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 mb-3 shadow-sm">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Is my conversation data stored securely?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, your conversation data is stored locally and securely. We use in-memory storage for the chat history during development, and the communication with LM Studio happens only on your local machine. None of your data is shared with external servers or third parties, ensuring maximum privacy and security for your interactions.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 shadow-sm">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                Can I use different language models with this chatbot?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, you can use any language model supported by LM Studio. Simply load your preferred model in LM Studio, ensure the API is running (typically on port 1234), and our chatbot will automatically use that model for generating responses. This flexibility allows you to choose models that best suit your specific needs and computational resources.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 {% endblock %}

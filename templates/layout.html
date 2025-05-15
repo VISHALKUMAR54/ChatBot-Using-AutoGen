@@ -18,25 +18,41 @@
 </head>
 <body>
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 shadow-sm">
         <div class="container">
-            <a class="navbar-brand" href="/">
-                <i class="fas fa-robot me-2"></i>
-                AutoGen Chat
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <div class="rounded-circle bg-primary p-2 me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="fas fa-robot text-white"></i>
+                </div>
+                <div>
+                    <span class="fw-bold">AutoGen Chat</span>
+                    <span class="badge bg-secondary ms-2">Beta</span>
+                </div>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+                    <li class="nav-item mx-1">
+                        <a class="nav-link px-3 {% if request.path == '/' %}active{% endif %}" href="/">
+                            <i class="fas fa-home me-1"></i> Home
+                        </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.path.startswith('/chat') %}active{% endif %}" href="/chat">Chat</a>
+                    <li class="nav-item mx-1">
+                        <a class="nav-link px-3 {% if request.path.startswith('/chat') %}active{% endif %}" href="/chat">
+                            <i class="fas fa-comments me-1"></i> Chat
+                        </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="https://microsoft.github.io/autogen/" target="_blank">About AutoGen</a>
+                    <li class="nav-item mx-1">
+                        <a class="nav-link px-3" href="https://microsoft.github.io/autogen/" target="_blank">
+                            <i class="fas fa-info-circle me-1"></i> About AutoGen
+                        </a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary btn-sm mt-1" href="https://github.com/microsoft/autogen" target="_blank">
+                            <i class="fab fa-github me-1"></i> GitHub
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -49,9 +65,33 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer mt-auto py-3 bg-dark">
-        <div class="container text-center">
-            <span class="text-muted">© 2023 AutoGen Chat. Powered by AutoGen.</span>
+    <footer class="footer mt-auto py-4 bg-dark">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-start">
+                        <i class="fas fa-robot me-2 text-primary"></i>
+                        <span class="fw-bold text-white">AutoGen Chat</span>
+                    </div>
+                    <p class="small text-muted mt-2 mb-0">Powered by Microsoft's AutoGen framework</p>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <div class="d-flex justify-content-center">
+                        <a href="https://github.com/microsoft/autogen" target="_blank" class="text-decoration-none mx-2">
+                            <i class="fab fa-github text-muted"></i>
+                        </a>
+                        <a href="https://microsoft.github.io/autogen/" target="_blank" class="text-decoration-none mx-2">
+                            <i class="fas fa-book text-muted"></i>
+                        </a>
+                        <a href="https://twitter.com/msftresearch" target="_blank" class="text-decoration-none mx-2">
+                            <i class="fab fa-twitter text-muted"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="text-muted small mb-0">© 2025 AutoGen Chat. All rights reserved.</p>
+                </div>
+            </div>
         </div>
     </footer>
 

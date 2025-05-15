@@ -8,20 +8,31 @@
     <div class="chat-sidebar">
         <!-- New Chat Button -->
         <div class="new-chat-btn">
-            <button id="new-chat-btn" class="btn btn-primary w-100">
+            <button id="new-chat-btn" class="btn btn-primary w-100 d-flex align-items-center justify-content-center">
                 <i class="fas fa-plus me-2"></i>New Chat
             </button>
+            <div class="text-center small text-muted mt-2">
+                Start a new conversation
+            </div>
         </div>
         
         <!-- Chat History -->
         <div class="chat-history" id="chats-list">
+            <!-- Chat history header -->
+            <div class="px-3 pt-3 pb-2 border-bottom">
+                <h6 class="text-uppercase small fw-bold text-secondary mb-0">Chat History</h6>
+            </div>
+            
             <!-- Chat history items will be populated by JavaScript -->
             {% if chats %}
                 {% for chat in chats %}
                 <div class="chat-item {% if chat._id == chat_id %}active{% endif %}" onclick="window.location.href='/chat?chat_id={{ chat._id }}'">
                     <div class="d-flex justify-content-between align-items-center">
-                        <div class="chat-title">{{ chat.title }}</div>
-                        <small class="text-muted">
+                        <div class="chat-title text-truncate pe-2">
+                            <i class="fas fa-comments me-2 text-muted"></i>
+                            {{ chat.title }}
+                        </div>
+                        <small class="text-muted flex-shrink-0">
                             <!-- Simple date formatting -->
                             {% set created_date = chat.created_at|string %}
                             {{ created_date.split('T')[0] }}
@@ -30,8 +41,12 @@
                 </div>
                 {% endfor %}
             {% else %}
-                <div class="p-3 text-center text-muted">
+                <div class="p-4 text-center text-muted">
+                    <div class="mb-3">
+                        <i class="fas fa-history fa-2x"></i>
+                    </div>
                     <p>No chat history yet</p>
+                    <p class="small">Your conversations will appear here</p>
                 </div>
             {% endif %}
         </div>
@@ -39,34 +54,99 @@
     
     <!-- Main chat area -->
     <div class="chat-main">
+        <!-- Chat header -->
+        <div class="chat-header p-3 border-bottom d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-robot me-2 text-primary"></i>
+                <h5 class="mb-0">AutoGen Assistant</h5>
+            </div>
+            <div>
+                <span class="badge bg-success">
+                    <i class="fas fa-circle me-1 small"></i>Connected
+                </span>
+            </div>
+        </div>
+        
         <!-- Message Container -->
         <div class="message-container d-flex flex-column" id="message-container">
             <!-- Welcome message if no messages -->
-            <div class="text-center my-5 text-muted">
-                <div class="mb-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-chat-dots" viewBox="0 0 16 16">
-                        <path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
-                        <path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9.06 9.06 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.437 10.437 0 0 1-.524 2.318l-.003.011a10.722 10.722 0 0 1-.244.637c-.079.186.074.394.273.362a21.673 21.673 0 0 0 .693-.125zm.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6c0 3.193-3.004 6-7 6a8.06 8.06 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a10.97 10.97 0 0 0 .398-2z"/>
-                    </svg>
+            <div class="text-center my-5 text-muted p-4">
+                <div class="mb-4">
+                    <div class="p-4 mb-3 rounded-circle bg-dark d-inline-flex align-items-center justify-content-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-chat-dots" viewBox="0 0 16 16">
+                            <path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                            <path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9.06 9.06 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.437 10.437 0 0 1-.524 2.318l-.003.011a10.722 10.722 0 0 1-.244.637c-.079.186.074.394.273.362a21.673 21.673 0 0 0 .693-.125zm.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6c0 3.193-3.004 6-7 6a8.06 8.06 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a10.97 10.97 0 0 0 .398-2z"/>
+                        </svg>
+                    </div>
                 </div>
-                <h5>Welcome to AutoGen Chat</h5>
-                <p>Start a conversation by typing a message below.</p>
+                <h4 class="mb-3">Welcome to AutoGen Chat</h4>
+                <p class="lead mb-4">Start a conversation by typing a message below.</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded text-start">
+                                    <i class="fas fa-lightbulb text-warning mb-2"></i>
+                                    <p class="small mb-0">"Tell me about AutoGen"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded text-start">
+                                    <i class="fas fa-code text-info mb-2"></i>
+                                    <p class="small mb-0">"How can I use AutoGen with Python?"</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded text-start">
+                                    <i class="fas fa-question-circle text-success mb-2"></i>
+                                    <p class="small mb-0">"What are multi-agent systems?"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         
         <!-- Message Input -->
-        <div class="message-input">
+        <div class="message-input p-3">
             <form id="message-form" class="d-flex">
                 <input type="hidden" id="chat-id" value="{{ chat_id }}">
-                <input type="text" id="message-input" class="form-control me-2" placeholder="Type your message here..." autocomplete="off" autofocus>
-                <button type="submit" id="send-btn" class="btn btn-primary">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
+                <div class="input-group">
+                    <input type="text" id="message-input" class="form-control" placeholder="Type your message here..." autocomplete="off" autofocus>
+                    <button type="submit" id="send-btn" class="btn btn-primary px-4">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
             </form>
-            <div class="small text-muted mt-2">
-                <i class="fas fa-info-circle me-1"></i> Powered by AutoGen and LM Studio
+            <div class="d-flex justify-content-between align-items-center small text-muted mt-2">
+                <div>
+                    <i class="fas fa-info-circle me-1"></i> Powered by AutoGen and LM Studio
+                </div>
+                <div>
+                    <span class="badge bg-secondary">LM Studio API</span>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+{% block scripts %}
+<script>
+    // Make example prompts clickable
+    document.addEventListener('DOMContentLoaded', function() {
+        const examplePrompts = document.querySelectorAll('.border.rounded.text-start');
+        const messageInput = document.getElementById('message-input');
+        
+        examplePrompts.forEach(prompt => {
+            prompt.addEventListener('click', function() {
+                const promptText = this.querySelector('p').textContent.replace(/"/g, '');
+                messageInput.value = promptText;
+                messageInput.focus();
+            });
+        });
+    });
+</script>
+{% endblock %}
+
 {% endblock %}

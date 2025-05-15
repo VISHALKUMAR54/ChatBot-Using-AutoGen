@@ -70,14 +70,23 @@ body {
 
 /* Message styles */
 .message {
-    max-width: 80%;
-    margin-bottom: 1rem;
-    padding: 0.75rem 1rem;
-    border-radius: 1rem;
+    max-width: 85%;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1.25rem;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .message.user {
     background-color: var(--bs-primary);
+    background-image: linear-gradient(135deg, var(--bs-primary), #4361ee);
     color: white;
     align-self: flex-end;
     margin-left: auto;
@@ -85,11 +94,70 @@ body {
 }
 
 .message.bot {
-    background-color: var(--bs-secondary);
+    background-color: var(--bs-dark);
+    background-image: linear-gradient(135deg, #2b2b2b, #3a3a3a);
     color: white;
     align-self: flex-start;
     margin-right: auto;
     border-bottom-left-radius: 0.25rem;
+    border-left: 4px solid var(--bs-primary);
+}
+
+.message-time {
+    opacity: 0.7;
+    font-size: 0.75rem;
+}
+
+.message-content {
+    line-height: 1.5;
+}
+
+.message.bot pre {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.message.bot code {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+}
+
+/* Avatar for messages */
+.message.user::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 24px;
+    height: 24px;
+    background-color: var(--bs-primary);
+    border-radius: 50%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="white" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c0-.001-.001-.006-.001-.023 0-.111-.002-.25-.003-.384-.001-.143-.008-.348-.05-.55-.067-.326-.182-.57-.35-.733-.172-.168-.42-.284-.815-.309C11.147 11.016 10 10.5 8 10.5s-3.147.517-3.781.997c-.396.025-.64.14-.815.309-.167.163-.284.407-.35.733-.042.202-.05.407-.05.55-.001.135-.002.273-.003.384 0 .016-.001.022-.001.023 0 0 .327-.005 1-.005h5.999c.672 0 1 .005 1 .005z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 2px solid white;
+}
+
+.message.bot::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: -5px;
+    width: 24px;
+    height: 24px;
+    background-color: var(--bs-primary);
+    border-radius: 50%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="white" viewBox="0 0 16 16"><path d="M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5ZM3 8.062C3 6.76 4.235 5.765 5.53 5.886a26.58 26.58 0 0 0 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a.933.933 0 0 1-.765.935c-.845.147-2.34.346-4.235.346-1.895 0-3.39-.2-4.235-.346A.933.933 0 0 1 3 9.219V8.062Zm4.542-.827a.25.25 0 0 0-.217.068l-.92.9a24.767 24.767 0 0 1-1.871-.183.25.25 0 0 0-.068.495c.55.076 1.232.149 2.02.193a.25.25 0 0 0 .189-.071l.754-.736.847 1.71a.25.25 0 0 0 .404.062l.932-.97a25.286 25.286 0 0 0 1.922-.188.25.25 0 0 0-.068-.495c-.538.074-1.207.145-1.98.189a.25.25 0 0 0-.166.076l-.754.785-.842-1.7a.25.25 0 0 0-.182-.135Z"/><path d="M8.5 1.866a1 1 0 1 0-1 0V3h-2A4.5 4.5 0 0 0 1 7.5V8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1v-.5A4.5 4.5 0 0 0 10.5 3h-2V1.866ZM14 7.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5A3.5 3.5 0 0 1 5.5 4h5A3.5 3.5 0 0 1 14 7.5Z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 2px solid white;
 }
 
 /* Chat history item */
