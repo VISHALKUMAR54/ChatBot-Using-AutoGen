@@ -6,8 +6,8 @@ import random
 LOCAL_API_BASE = "http://127.0.0.1:1234/v1"
 API_KEY = "lm-studio"  # Use anything if LM Studio doesn't need it
 
-# Demo mode - When True, will use mock responses instead of trying to connect to LM Studio
-DEMO_MODE = True
+# Demo mode - When False, will try to connect to LM Studio
+DEMO_MODE = False
 
 # For demo mode: Sample responses to common questions
 DEMO_RESPONSES = [
@@ -77,32 +77,37 @@ def get_chatbot_response(user_message, assistant, user_proxy):
                 return random.choice(DEMO_RESPONSES)
         
         # If not in demo mode, use AutoGen to get a response
-        # Set up a custom response handler to capture the assistant's response
-        response_content = []
-        
-        def custom_response_handler(message):
-            response_content.append(message.get("content", ""))
-            return False  # Don't let default response handler execute
+        try:
+            # Set up a custom response handler to capture the assistant's response
+            response_content = []
             
-        # Register the custom handler
-        user_proxy.register_reply(
-            [assistant],
-            custom_response_handler,
-            position=0,  # Add to beginning of reply methods list
-        )
-        
-        # Initiate chat with the user message
-        user_proxy.initiate_chat(
-            assistant,
-            message=user_message,
-            clear_history=False  # Don't clear history
-        )
-        
-        # Get the response
-        if response_content:
-            return response_content[0]
-        else:
-            return "I couldn't generate a response at this time. Please try again."
+            def custom_response_handler(message):
+                response_content.append(message.get("content", ""))
+                return False  # Don't let default response handler execute
+                
+            # Register the custom handler
+            user_proxy.register_reply(
+                [assistant],
+                custom_response_handler,
+                position=0,  # Add to beginning of reply methods list
+            )
+            
+            # Initiate chat with the user message
+            user_proxy.initiate_chat(
+                assistant,
+                message=user_message,
+                clear_history=False  # Don't clear history
+            )
+            
+            # Get the response
+            if response_content:
+                return response_content[0]
+            else:
+                return "I couldn't generate a response at this time. Please try again."
+                
+        except Exception as lm_error:
+            logging.error(f"Error connecting to LM Studio: {lm_error}")
+            return "Unable to connect to LM Studio. Please make sure LM Studio is running at http://127.0.0.1:1234/v1 with a model loaded."
     
     except Exception as e:
         logging.error(f"Error getting chatbot response: {e}")
